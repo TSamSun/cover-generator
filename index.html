@@ -6,289 +6,431 @@
 <title>AICOGLAB 封面生成器</title>
 <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/cn-fontsource-smiley-sans-oblique-regular/font.css">
 <style>
-:root{--bg:#0B0C0E;--panel:#111214;--card:#17181C;--line:#26282D;--fg:#F2F3F5;--dim:#8A8D94;--neon:#C8FF00;--font:"Smiley Sans Oblique","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:var(--font);-webkit-font-smoothing:antialiased}
-button,input,textarea{font-family:inherit}
-.wrap{display:grid;grid-template-columns:340px 1fr;height:100vh;overflow:hidden}
-.side{background:var(--panel);border-right:1px solid var(--line);padding:18px 16px 16px;overflow-y:auto}
-.brand{display:flex;align-items:center;gap:9px;margin-bottom:4px}
-.brand b{font-size:19px;letter-spacing:.02em}
-.sub{color:var(--dim);font-size:12px;margin:0 0 18px;line-height:1.5}
-.fld{margin-bottom:12px}
-.lab{display:block;font-size:12px;color:var(--dim);margin-bottom:6px;letter-spacing:.02em}
-.inp{width:100%;background:var(--card);border:1px solid var(--line);border-radius:9px;color:var(--fg);padding:10px 11px;font-size:15px;outline:none;transition:border-color .15s}
-.inp:focus{border-color:#3F4550}
-.cnt{font-size:11px;color:#5C6068;margin-top:4px;text-align:right}
-.row{display:flex;gap:8px;margin:4px 0 12px}
-.btn{flex:1;background:var(--card);border:1px solid var(--line);color:#C9CCD2;border-radius:9px;padding:9px 6px;font-size:12.5px;cursor:pointer;transition:.15s}
-.btn:hover{border-color:#3F4550;color:#fff}
-.hint{font-size:11.5px;color:#5C6068;line-height:1.55;margin:-4px 0 12px}
-.slider{display:flex;align-items:center;gap:10px;margin:6px 0 14px}
-.slider input[type=range]{flex:1;-webkit-appearance:none;height:3px;background:#2C2F35;border-radius:3px;outline:none}
-.slider input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--neon);cursor:pointer;box-shadow:0 0 0 3px rgba(200,255,0,.15)}
-.slider span{font-size:11.5px;color:var(--dim);width:38px;text-align:right;font-variant-numeric:tabular-nums}
-.chk{display:flex;align-items:center;gap:7px;font-size:12px;color:#9EA2AA;margin:0 0 14px;cursor:pointer}
-.chk input{accent-color:var(--neon);width:14px;height:14px;cursor:pointer}
-.drop{border:1px dashed #33363D;border-radius:11px;padding:16px 10px;text-align:center;cursor:pointer;transition:.15s;background:#131417}
-.drop:hover,.drop.over{border-color:var(--neon);background:#16181A}
-.drop p{margin:0;font-size:12.5px;color:#B6BAC2;line-height:1.65}
-.drop small{display:block;color:#5C6068;font-size:11px;margin-top:6px}
-.sec{font-size:11px;color:#5C6068;letter-spacing:.14em;margin:18px 0 9px}
-.sizes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.sz{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 10px;cursor:pointer;transition:.15s;text-align:left}
-.sz:hover{border-color:#3F4550}
-.sz.on{border-color:var(--neon);background:#181C10}
-.sz b{display:block;font-size:12.5px;color:#DDE0E5;font-weight:400}
-.sz.on b{color:var(--neon)}
-.sz i{display:block;font-style:normal;font-size:10.5px;color:#5C6068;margin-top:3px;font-variant-numeric:tabular-nums}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.pri{background:var(--neon);border:1px solid var(--neon);color:#0B0C0E;border-radius:9px;padding:11px 6px;font-size:13px;cursor:pointer;font-weight:600}
-.pri:hover{filter:brightness(1.08)}
-.ghost{background:transparent;border:1px solid #34373E;color:#C9CCD2;border-radius:9px;padding:11px 6px;font-size:13px;cursor:pointer}
-.ghost:hover{border-color:#4A4E57;color:#fff}
-.stage{position:relative;display:flex;align-items:center;justify-content:center;padding:26px;overflow:auto;background:radial-gradient(ellipse at 50% 40%,#121316 0%,#0B0C0E 70%)}
-#cv{max-width:100%;max-height:100%;border-radius:2px;box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 0 1px #1D1F23}
-.meta{position:absolute;bottom:9px;right:14px;font-size:11px;color:#4A4E56;font-variant-numeric:tabular-nums}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--neon);color:#0B0C0E;padding:9px 16px;border-radius:20px;font-size:12.5px;opacity:0;transition:.25s;pointer-events:none;z-index:99;font-weight:600}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-::-webkit-scrollbar{width:8px;height:8px}
-::-webkit-scrollbar-thumb{background:#2C2F35;border-radius:4px}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0B0C0E;--panel:#131519;--line:#24272D;--txt:#E8EAED;--dim:#8B9098;--accent:#C8FF00;--ad:rgba(200,255,0,.12)}
+html,body{height:100%}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;display:flex;min-height:100vh}
+.panel{width:356px;flex:none;background:var(--panel);border-right:1px solid var(--line);padding:22px 20px 30px;overflow-y:auto;height:100vh;position:sticky;top:0}
+.brand{display:flex;align-items:center;gap:9px;margin-bottom:5px}
+.brand svg{display:block}
+.brand b{font-size:16px;letter-spacing:.02em}
+.panel h1{font-size:12.5px;font-weight:400;color:var(--dim);margin-bottom:20px}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:12px;color:var(--dim);margin-bottom:6px}
+.field input[type=text]{width:100%;background:#0B0C0E;border:1px solid var(--line);border-radius:8px;padding:10px 11px;color:var(--txt);font-size:15px;outline:none}
+.field input[type=text]:focus{border-color:var(--accent)}
+.note{font-size:11px;color:#6B7178;margin-top:5px;line-height:1.5}
+.note.warn{color:#E0B94A}
+.drop{border:1px dashed #34383F;border-radius:10px;padding:16px 12px;text-align:center;font-size:12.5px;color:var(--dim);cursor:pointer;margin-bottom:15px;line-height:1.7}
+.drop:hover,.drop.over{border-color:var(--accent);color:var(--accent);background:var(--ad)}
+.drop b{display:block;color:var(--txt);font-size:13px;font-weight:500;margin-bottom:3px}
+.drop.has{border-style:solid;border-color:#2F3A1A;background:rgba(200,255,0,.05)}
+.drop.has b{color:var(--accent)}
+.logo-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.logo-prev{flex:none;width:76px;height:42px;border:1px solid var(--line);border-radius:8px;background:#0B0C0E;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:11px;color:#5F656D}
+.logo-prev img{max-width:86%;max-height:80%;object-fit:contain;display:block}
+.logo-acts{flex:1;display:flex;gap:6px}
+.logo-acts .btn{flex:1;padding:8px 6px;font-size:12px}
+.sub-row{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:11.5px;color:var(--dim)}
+.sub-row input[type=range]{flex:1;accent-color:var(--accent);height:3px}
+.sec{font-size:11px;color:#5F656D;letter-spacing:.08em;margin:20px 0 10px}
+.ratios{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rt{background:#0B0C0E;border:1px solid var(--line);border-radius:8px;padding:9px 10px;cursor:pointer;text-align:left}
+.rt:hover{border-color:#3A3F47}
+.rt b{display:block;font-size:12.5px;font-weight:500;color:var(--txt);white-space:nowrap}
+.rt span{display:block;font-size:10.5px;color:#6B7178;margin-top:2px}
+.rt.on{border-color:var(--accent);background:var(--ad)}
+.rt.on b{color:var(--accent)}
+button{font-family:inherit;cursor:pointer;border:none;border-radius:8px;font-size:13.5px;transition:.15s}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.btn{padding:10px 12px;background:#1D2026;color:var(--txt);border:1px solid var(--line)}
+.btn:hover{background:#242830}
+.btn.pri{background:var(--accent);color:#0A0B0D;font-weight:600;border-color:var(--accent)}
+.btn.wide{grid-column:1/-1}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tools{display:flex;gap:8px;margin-top:8px}
+.tools .btn{flex:1;padding:9px;font-size:12.5px}
+.stage{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px;gap:13px}
+.cvwrap{line-height:0;border-radius:6px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+canvas{display:block}
+.meta{font-size:12px;color:#5F656D;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
+.meta b{color:#9AA0A8;font-weight:500}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(18px);background:var(--accent);color:#0A0B0D;font-size:13px;font-weight:600;padding:9px 17px;border-radius:20px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:900px){body{flex-direction:column}.panel{width:100%;height:auto;position:static;border-right:none;border-bottom:1px solid var(--line)}.stage{padding:16px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <aside class="side">
-    <div class="brand" id="brand"></div>
-    <p class="sub">封面生成器 · 改标题换截图，一键出六个平台尺寸</p>
+<aside class="panel">
+  <div class="brand">
+    <svg id="brandMark" width="25" height="25" viewBox="0 0 128 128" fill="none" style="color:var(--accent)">
+      <path d="M20 108 L64 21 L108 108" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M41 80 L87 80" stroke="currentColor" stroke-width="15" stroke-linecap="round"/>
+      <circle cx="64" cy="58" r="10" fill="currentColor"/>
+    </svg>
+    <b id="brandName">AICOGLAB</b>
+  </div>
+  <h1>封面生成器 · 改标题换截图，一键出六个平台尺寸</h1>
 
-    <div class="fld">
-      <label class="lab">标题第一行（白色）</label>
-      <input class="inp" id="t1" value="如何下载" maxlength="12">
-      <div class="cnt" id="c1">4 字</div>
-    </div>
-    <div class="fld">
-      <label class="lab">标题第二行（荧光绿）</label>
-      <input class="inp" id="t2" value="微信视频" maxlength="12">
-      <div class="cnt" id="c2">4 字</div>
-    </div>
-    <div class="fld">
-      <label class="lab">底部标语</label>
-      <input class="inp" id="tag" value="简单高效 · 工具用起来" maxlength="20">
-    </div>
+  <div class="field">
+    <label>标题第一行（白色）</label>
+    <input type="text" id="t1" value="如何下载" maxlength="20">
+    <div class="note" id="n1"></div>
+  </div>
+  <div class="field">
+    <label>标题第二行（荧光绿）</label>
+    <input type="text" id="t2" value="微信视频" maxlength="20">
+    <div class="note" id="n2"></div>
+  </div>
+  <div class="field">
+    <label>底部标语</label>
+    <input type="text" id="tag" value="简单高效 · 工具用起来" maxlength="30">
+  </div>
 
-    <div class="sec">左上角标志</div>
-    <div class="row">
-      <button class="btn" id="bReset">内置</button>
-      <button class="btn" id="bUp">上传标志</button>
-      <button class="btn" id="bDefTag">还原默认</button>
+  <div class="field">
+    <label>左上角标志</label>
+    <div class="logo-row">
+      <div class="logo-prev" id="logoPrev">内置</div>
+      <div class="logo-acts">
+        <button class="btn" id="logoPick">上传标志</button>
+        <button class="btn" id="logoClear" disabled>还原默认</button>
+      </div>
     </div>
-    <p class="hint">PNG 透明底最好；上传后整块标志（含字标）都会被替换</p>
-    <div class="slider"><input type="range" id="ls" min="60" max="160" value="100"><span id="lv">100%</span></div>
-    <div class="fld" style="margin-top:-4px">
-      <label class="lab">字标文字（用内置标志时生效）</label>
-      <input class="inp" id="wm" value="AICOGLAB" maxlength="14">
-    </div>
-    <label class="chk"><input type="checkbox" id="ck">上传标志后仍显示这行字标</label>
+    <div class="note">PNG 透明底最好；上传后整块标志（含字标）都会被替换</div>
+    <div class="sub-row"><span>标志大小</span><input type="range" id="logoScale" min="0.6" max="1.6" step="0.02" value="1"><span id="logoScaleVal">100%</span></div>
+  </div>
+  <div class="field">
+    <label>字标文字（用内置标志时生效）</label>
+    <input type="text" id="wm" value="AICOGLAB" maxlength="14">
+  </div>
 
-    <div class="sec">软件截图</div>
-    <div class="drop" id="drop"><p>把软件截图拖到这里<br>也可以点击选择，或直接 Ctrl+V 粘贴</p><small>未选截图时导出的是占位框</small></div>
+  <div class="drop" id="drop">
+    <b>软件截图拖到这里</b>
+    也可以点击选择，或直接 Ctrl+V 粘贴
+    <span id="fname" style="display:block;margin-top:6px;font-size:11.5px;color:#6B7178">未选截图时导出的是占位框</span>
+  </div>
 
-    <div class="sec">输出尺寸</div>
-    <div class="sizes" id="sizes"></div>
-    <div class="acts">
-      <button class="pri" id="bOne">导出当前尺寸</button>
-      <button class="ghost" id="bAll">导出全部 6 张</button>
-    </div>
-  </aside>
-  <main class="stage" id="stage">
-    <canvas id="cv"></canvas>
-    <div class="meta" id="meta"></div>
-  </main>
-</div>
-<input type="file" id="fi" accept="image/*" style="display:none">
+  <div class="sec">输出尺寸</div>
+  <div class="ratios" id="ratios"></div>
+  <div class="btns">
+    <button class="btn pri" id="exp1">导出当前尺寸</button>
+    <button class="btn" id="expAll">导出全部 6 张</button>
+    <button class="btn wide" id="copy">复制到剪贴板</button>
+  </div>
+  <div class="tools">
+    <button class="btn" id="clearShot">清除截图</button>
+    <button class="btn" id="reset">恢复默认标题</button>
+  </div>
+</aside>
+
+<main class="stage">
+  <div class="cvwrap"><canvas id="cv"></canvas></div>
+  <div class="meta">
+    <span>当前：<b id="mLabel">B站 / YouTube</b></span>
+    <span><b id="mSize">1920 × 1080</b></span>
+    <span id="mHint">标题两行都压在 4–5 个字时冲击力最强</span>
+  </div>
+</main>
 <div class="toast" id="toast"></div>
+
 <script>
-(()=>{
-const NEON='#C8FF00';
-const LAYOUTS=[
- {id:'bili',name:'B站 / YouTube',w:1920,h:1080,pad:88,logoH:78,eb:56,title:226,title2:262,lh:1.06,x:88,y0:262,shot:{x:1030,y:250,w:780,h:439},tag:34,tagY:-70},
- {id:'xhs',name:'小红书',w:1080,h:1440,pad:66,logoH:60,eb:42,title:158,title2:180,lh:1.06,x:66,y0:236,shot:{x:66,y:760,w:948,h:534},tag:30,tagY:-52},
- {id:'v9',name:'抖音 / 视频号竖版',w:1080,h:1920,pad:70,logoH:66,eb:46,title:176,title2:200,lh:1.06,x:70,y0:250,shot:{x:70,y:930,w:940,h:529},tag:32,tagY:-56},
- {id:'v67',name:'视频号封面',w:1080,h:1260,pad:66,logoH:60,eb:42,title:150,title2:172,lh:1.06,x:66,y0:240,shot:{x:66,y:700,w:948,h:380},tag:28,tagY:-50},
- {id:'gzh',name:'公众号首图',w:1175,h:500,pad:52,logoH:44,eb:32,title:104,title2:120,lh:1.08,x:52,y0:178,shot:{x:720,y:110,w:400,h:280},tag:20,tagY:-40},
- {id:'gzh2',name:'公众号小图',w:800,h:800,pad:56,logoH:46,eb:34,title:118,title2:136,lh:1.06,x:56,y0:190,shot:{x:56,y:470,w:688,h:270},tag:22,tagY:-42}
+const FAM = '"Smiley Sans Oblique","Microsoft YaHei",sans-serif';
+
+const LAYOUTS = [
+  { id:'16x9', label:'B站 / YouTube', size:'1920 × 1080', W:1920, H:1080,
+    pad:96, logo:{h:80,y:58}, eb:{y:196,w:88,h:11}, title:{y:236,size:230,maxW:930,lh:1.07},
+    shot:{x:1064,y:300,w:772,h:426,rot:-1.6}, tag:{y:956,size:38} },
+  { id:'3x4', label:'小红书', size:'1080 × 1440', W:1080, H:1440,
+    pad:64, logo:{h:96,y:54}, eb:{y:184,w:62,h:9}, title:{y:208,size:242,maxW:952,lh:1.06},
+    shot:{x:64,y:760,w:952,h:524,rot:-1.6}, tag:{y:1330,size:36} },
+  { id:'9x16', label:'抖音 / 视频号竖版', size:'1080 × 1920', W:1080, H:1920,
+    pad:56, logo:{h:80,y:56}, eb:{y:170,w:58,h:9}, title:{y:192,size:216,maxW:968,lh:1.06},
+    shot:{x:56,y:706,w:968,h:680,rot:-1.6}, tag:{y:1656,size:36} },
+  { id:'6x7', label:'视频号封面', size:'1080 × 1260', W:1080, H:1260,
+    pad:58, logo:{h:88,y:50}, eb:{y:166,w:56,h:9}, title:{y:188,size:214,maxW:964,lh:1.06},
+    shot:{x:58,y:672,w:964,h:446,rot:-1.6}, tag:{y:1174,size:32} },
+  { id:'2x1', label:'公众号首图', size:'1175 × 500', W:1175, H:500,
+    pad:44, logo:{h:42,y:28}, eb:{y:92,w:40,h:6}, title:{y:106,size:98,maxW:600,lh:1.05},
+    shot:{x:692,y:118,w:428,h:250,rot:-1.3}, tag:{y:438,size:20} },
+  { id:'1x1', label:'公众号小图', size:'800 × 800', W:800, H:800,
+    pad:44, logo:{h:58,y:34}, eb:{y:112,w:46,h:7}, title:{y:128,size:140,maxW:712,lh:1.05},
+    shot:{x:44,y:436,w:712,h:236,rot:-1.3}, tag:{y:742,size:25} }
 ];
-const FAM='Smiley Sans Oblique, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif';
-const FONT_STACK='"Smiley Sans Oblique","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
-let cur=0, shot=null, customLogo=null, logoScale=1, customTag='AICOGLAB', showWordmark=true;
-const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
-const $=id=>document.getElementById(id);
+const C = { bg:'#08090A', accent:'#C8FF00', card:'#111214', white:'#fff' };
+const S = { layout:'16x9', img:null, logo:null, logoScale:1, wm:'AICOGLAB', showWm:true, fontOK:false };
 
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1600)}
+const $ = id => document.getElementById(id);
+const cv = $('cv');
 
-function loadFonts(){ if(!document.fonts) return Promise.resolve();
-  const probe='如何下载微信视频AICOGLAB简单高效工具用起来';const out=[];
-  ['300','400','500','700','900'].forEach(w=>out.push(document.fonts.load(w+' 64px "Smiley Sans Oblique"',probe).catch(()=>0)));
-  return Promise.all(out);
-}
+function rr(c,x,y,w,h,r){const k=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+k,y);
+  c.arcTo(x+w,y,x+w,y+h,k);c.arcTo(x+w,y+h,x,y+h,k);c.arcTo(x,y+h,x,y,k);c.arcTo(x,y,x+w,y,k);c.closePath();}
 
-function drawLogoGlyph(c,x,y,h,color){
-  const k=h/100;
-  c.save();c.translate(x,y);c.fillStyle=color;
-  c.beginPath();
-  c.moveTo(18*k,100*k); c.lineTo(50*k,6*k); c.lineTo(82*k,100*k);
-  c.lineTo(63*k,100*k); c.lineTo(50*k,66*k); c.lineTo(37*k,100*k);
-  c.closePath(); c.fill();
-  c.fillRect(14*k,112*k,72*k,13*k);
-  c.beginPath(); c.arc(50*k,84*k,6.2*k,0,Math.PI*2); c.fill();
-  c.restore();
-}
+function grid(c,W,H){const s=Math.round(W/15);c.save();c.strokeStyle='rgba(200,255,0,.052)';c.lineWidth=Math.max(1,W/1600);
+  for(let x=s;x<W;x+=s){c.beginPath();c.moveTo(x+.5,0);c.lineTo(x+.5,H);c.stroke();}
+  for(let y=s;y<H;y+=s){c.beginPath();c.moveTo(0,y+.5);c.lineTo(W,y+.5);c.stroke();}c.restore();}
 
-function measureTag(c,txt,size){
-  c.font='500 '+size+'px '+FONT_STACK;
-  return c.measureText(txt).width;
-}
+function glow(c,W,H){const g=c.createRadialGradient(W*.76,H*.26,0,W*.76,H*.26,W*.52);
+  g.addColorStop(0,'rgba(200,255,0,.10)');g.addColorStop(.55,'rgba(200,255,0,.03)');g.addColorStop(1,'rgba(200,255,0,0)');
+  c.fillStyle=g;c.fillRect(0,0,W,H);}
 
-function drawShotPlaceholder(c,r){
-  c.save();
-  c.fillStyle='#131417';c.strokeStyle=NEON;c.lineWidth=Math.max(2,r.w*0.0032);
-  const rr=Math.min(14,r.w*0.02),x=r.x,y=r.y,w=r.w,h=r.h;
-  c.beginPath();c.moveTo(x+rr,y);c.arcTo(x+w,y,x+w,y+h,rr);c.arcTo(x+w,y+h,x,y+h,rr);c.arcTo(x,y+h,x,y,rr);c.arcTo(x,y,x+w,y,rr);c.closePath();
-  c.fill();c.stroke();
-  c.setLineDash([Math.max(6,r.w*0.012),Math.max(6,r.w*0.01)]);
-  c.strokeStyle='rgba(200,255,0,.22)';c.lineWidth=Math.max(1.5,r.w*0.0028);
-  c.strokeRect(x+r.w*0.055,y+r.h*0.075,w-r.w*0.11,h-r.h*0.15);
-  c.setLineDash([]);
-  c.fillStyle='rgba(200,255,0,.42)';c.textAlign='center';c.textBaseline='middle';
-  c.font='400 '+Math.round(r.w*0.035)+'px '+FONT_STACK;
-  c.fillText('把软件截图拖进来',x+w/2,y+h/2);
-  c.restore();
-}
+function logoMark(c,x,y,h){const s=h/88;c.save();c.translate(x,y-21*s);c.scale(s,s);
+  c.strokeStyle=C.accent;c.fillStyle=C.accent;c.lineWidth=15;c.lineCap='round';c.lineJoin='round';
+  c.beginPath();c.moveTo(20,108);c.lineTo(64,21);c.lineTo(108,108);c.stroke();
+  c.beginPath();c.moveTo(41,80);c.lineTo(87,80);c.stroke();
+  c.beginPath();c.arc(64,58,10,0,6.2832);c.fill();c.restore();}
 
-function render(){
-  const L=LAYOUTS[cur]; const W=L.w,H=L.h;
-  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
-  const c=ctx;c.clearRect(0,0,W,H);
-  c.fillStyle='#08090A';c.fillRect(0,0,W,H);
-  const g=c.createRadialGradient(W*0.62,H*0.3,0,W*0.62,H*0.3,W*0.72);
-  g.addColorStop(0,'rgba(200,255,0,.085)');g.addColorStop(0.5,'rgba(200,255,0,.028)');g.addColorStop(1,'rgba(200,255,0,0)');
-  c.fillStyle=g;c.fillRect(0,0,W,H);
-  c.fillStyle='rgba(200,255,0,.045)';
-  const gr=Math.max(46,W*0.042);
-  for(let x=gr;x<W;x+=gr)for(let y=gr;y<H;y+=gr)c.fillRect(x-1.2,y-1.2,2.4,2.4);
+function wordmark(c,x,by,fs,t){c.save();c.fillStyle=C.accent;c.textBaseline='alphabetic';
+  c.font='400 '+fs+'px '+FAM;c.fillText(t,x,by);c.restore();}
 
-  const tag=$('tag').value.trim()||'简单高效 · 工具用起来';
-  const tagW=measureTag(c,tag,L.tag);
-  const tagX=L.x, tagY=H-L.pad+ (L.tagY*0) - L.tag; 
-  const baseY=H-L.pad;
-
-  const t1=($('t1').value||'').trim(), t2=($('t2').value||'').trim();
-  c.textAlign='left';c.textBaseline='alphabetic';
-  c.font='900 '+L.title+'px '+FONT_STACK;
-  if(t1){c.fillStyle='#FFFFFF';c.fillText(t1,L.x,L.y0+L.title*0.78);}
-  c.font='900 '+L.title2+'px '+FONT_STACK;
-  const y2=L.y0+L.title+L.title2*0.78;
-  if(t2){ c.save();c.shadowColor='rgba(200,255,0,.5)';c.shadowBlur=L.title2*0.42;c.fillStyle=NEON;c.fillText(t2,L.x,y2);c.restore(); }
-
-  c.fillStyle=NEON;c.fillRect(L.x,y2+L.title2*0.30,Math.max(120,L.x*2.0),Math.max(7,L.title2*0.062));
-
-  drawShotPlaceholder(c,L.shot);
-  if(shot){
-    const r=L.shot, iw=shot.width, ih=shot.height;
-    const s=Math.max(r.w/iw,r.h/ih);
-    const sw=r.w/s, sh=r.h/s, sx=(iw-sw)/2, sy=(ih-sh)/2;
-    c.save();
-    const rr=Math.min(14,r.w*0.02),x=r.x,y=r.y,w=r.w,h=r.h;
-    c.beginPath();c.moveTo(x+rr,y);c.arcTo(x+w,y,x+w,y+h,rr);c.arcTo(x+w,y+h,x,y+h,rr);c.arcTo(x,y+h,x,y,rr);c.arcTo(x,y,x+w,y,rr);c.closePath();
-    c.clip();
-    c.drawImage(shot,sx,sy,sw,sh,r.x,r.y,r.w,r.h);
-    c.restore();
-    c.save();c.strokeStyle=NEON;c.lineWidth=Math.max(2,r.w*0.0032);
-    const rr2=Math.min(14,r.w*0.02),x2=r.x,y2b=r.y,w2=r.w,h2=r.h;
-    c.beginPath();c.moveTo(x2+rr2,y2b);c.arcTo(x2+w2,y2b,x2+w2,y2b+h2,rr2);c.arcTo(x2+w2,y2b+h2,x2,y2b+h2,rr2);c.arcTo(x2,y2b+h2,x2,y2b,rr2);c.arcTo(x2,y2b,x2+w2,y2b,rr2);c.closePath();c.stroke();c.restore();
+function drawLogo(c,L,opt,W){
+  const lm=L.logo.h, t=(opt.wm||'').trim();
+  if(opt.logo){
+    const sc=opt.logoScale||1;let h=lm*1.16*sc;
+    let w=h*(opt.logo.naturalWidth||opt.logo.width)/(opt.logo.naturalHeight||opt.logo.height);
+    const maxW=W*.46;
+    if(w>maxW){w=maxW;h=w*(opt.logo.naturalHeight||opt.logo.height)/(opt.logo.naturalWidth||opt.logo.width);}
+    c.drawImage(opt.logo,L.pad,L.logo.y+(lm*1.16-h)/2,w,h);
+    if(opt.showWm&&t) wordmark(c,L.pad+w+lm*.26,L.logo.y+lm*.99,lm*.86,t);
+    return;
   }
+  logoMark(c,L.pad,L.logo.y,lm);
+  if(t) wordmark(c,L.pad+lm*1.46,L.logo.y+lm*.985,lm*.86,t);
+}
 
-  c.fillStyle='rgba(255,255,255,.55)';
-  c.font='500 '+L.tag+'px '+FONT_STACK;
-  c.fillText(tag,tagX,baseY);
-  c.strokeStyle=NEON;c.lineWidth=Math.max(2,L.tag*0.075);
-  c.beginPath();c.moveTo(tagX+tagW*0.02,baseY+L.tag*0.30);c.lineTo(tagX+tagW*0.98,baseY+L.tag*0.30);c.stroke();
-  c.strokeStyle='rgba(200,255,0,.85)';c.lineWidth=Math.max(2,L.tag*0.06);
-  c.beginPath();c.moveTo(tagX+tagW*0.55,baseY+L.tag*0.62);c.lineTo(tagX+tagW*0.72,baseY+L.tag*1.22);c.stroke();
-  c.beginPath();c.moveTo(tagX+tagW*0.72,baseY+L.tag*1.22);c.lineTo(tagX+tagW*0.65,baseY+L.tag*1.12);c.stroke();
-  c.beginPath();c.moveTo(tagX+tagW*0.72,baseY+L.tag*1.22);c.lineTo(tagX+tagW*0.63,baseY+L.tag*1.22);c.stroke();
-
-  const lh=L.logoH*logoScale;
-  if(customLogo){
-    const ar=customLogo.width/customLogo.height;
-    let hh=lh*1.16, ww=hh*ar; const maxW=W*0.46;
-    if(ww>maxW){ww=maxW;hh=ww/ar}
-    c.drawImage(customLogo,L.x,L.pad+2,ww,hh);
-    if(showWordmark){
-      const fs=Math.round(lh*0.62);
-      c.fillStyle=NEON;c.font='700 '+fs+'px '+FONT_STACK;c.textBaseline='alphabetic';
-      const tx=L.x+ww+lh*0.30, ty=L.pad+2+hh*0.5+fs*0.36;
-      c.fillText(customTag,tx,ty);
-      c.fillStyle='rgba(255,255,255,.62)';c.font='400 '+Math.round(fs*0.34)+'px '+FONT_STACK;
-      c.fillText('AI 认知生成实验室',tx+1,ty+fs*0.52);
-    }
+function drawShot(c,L,img){
+  const {x,y,w,h,rot}=L.shot, bw=w, bh=h;
+  c.save();c.translate(x+w/2,y+h/2);c.rotate(rot*Math.PI/180);
+  const bx=-bw/2, by=-bh/2;
+  c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=w*.05;c.shadowOffsetY=h*.05;
+  c.fillStyle=C.card;rr(c,bx,by,bw,bh,w*.014);c.fill();c.restore();
+  c.save();c.shadowColor='rgba(200,255,0,.45)';c.shadowBlur=w*.035;
+  c.strokeStyle=C.accent;c.lineWidth=Math.max(2,w*.0055);rr(c,bx,by,bw,bh,w*.014);c.stroke();c.restore();
+  const ins=Math.max(6,w*.012);
+  c.save();rr(c,bx+ins,by+ins,bw-ins*2,bh-ins*2,w*.008);c.clip();
+  if(img){
+    const tw=bw-ins*2, th=bh-ins*2, sc=Math.max(tw/img.width,th/img.height);
+    c.drawImage(img,bx+ins+(tw-img.width*sc)/2,by+ins+(th-img.height*sc)/2,img.width*sc,img.height*sc);
   }else{
-    drawLogoGlyph(c,L.x,L.pad+2,lh,NEON);
-    const fs=Math.round(lh*0.62);
-    c.fillStyle=NEON;c.font='700 '+fs+'px '+FONT_STACK;c.textBaseline='alphabetic';
-    const tx=L.x+lh*1.24, ty=L.pad+2+lh*0.62;
-    c.fillText(customTag,tx,ty);
-    c.fillStyle='rgba(255,255,255,.62)';c.font='400 '+Math.round(fs*0.34)+'px '+FONT_STACK;
-    c.fillText('AI 认知生成实验室',tx+1,ty+fs*0.52);
+    c.fillStyle='#14171C';c.fillRect(bx+ins,by+ins,bw-ins*2,bh-ins*2);
+    c.strokeStyle='rgba(255,255,255,.16)';c.lineWidth=Math.max(2,w*.003);c.setLineDash([w*.018,w*.014]);
+    const p=w*.06;rr(c,bx+ins+p,by+ins+p,bw-ins*2-p*2,bh-ins*2-p*2,w*.01);c.stroke();c.setLineDash([]);
+    c.fillStyle='rgba(255,255,255,.30)';c.textAlign='center';c.textBaseline='middle';
+    c.font='400 '+Math.round(h*.075)+'px system-ui,"Microsoft YaHei",sans-serif';
+    c.fillText('把软件截图拖进来',0,0);
   }
-
-  c.save();c.strokeStyle='rgba(255,255,255,.05)';c.lineWidth=1;c.strokeRect(.5,.5,W-1,H-1);c.restore();
-  $('meta').textContent='当前：'+L.name+'  '+W+' × '+H+'   标题两行都在 4–5 个字时冲击力最强';
+  c.restore();c.restore();
 }
 
-function brandMark(){
-  const el=$('brand');
-  if(customLogo){el.innerHTML='';const im=document.createElement('img');im.src=customLogo.src;im.style.cssText='height:26px;max-width:150px;object-fit:contain';el.appendChild(im);const b=document.createElement('b');b.textContent=customTag;b.style.fontSize='15px';el.appendChild(b);return}
-  el.innerHTML='<svg width="26" height="30" viewBox="0 0 100 118"><path d="M18 100 L50 6 L82 100 L63 100 L50 66 L37 100 Z" fill="#C8FF00"/><rect x="14" y="112" width="72" height="13" fill="#C8FF00"/><circle cx="50" cy="84" r="6.2" fill="#C8FF00"/></svg><b>'+customTag+'</b>';
+function drawTag(c,L,text){
+  const size=L.tag.size;c.save();c.textBaseline='top';c.fillStyle='rgba(255,255,255,.92)';
+  c.font='400 '+size+'px '+FAM;c.fillText(text,L.pad,L.tag.y);
+  const tw=c.measureText(text).width, ay=L.tag.y+size*1.34, aw=tw*.92, lw=Math.max(2,size*.095);
+  c.strokeStyle=C.accent;c.lineWidth=lw;c.lineCap='round';
+  c.beginPath();c.moveTo(L.pad,ay);
+  c.bezierCurveTo(L.pad+aw*.3,ay-size*.22,L.pad+aw*.62,ay+size*.2,L.pad+aw*.92,ay-size*.06);c.stroke();
+  const ex=L.pad+aw*.92, ey=ay-size*.06;
+  c.beginPath();c.moveTo(ex,ey);c.lineTo(ex-aw*.05,ey-size*.24);
+  c.moveTo(ex,ey);c.lineTo(ex-aw*.08,ey+size*.1);c.stroke();c.restore();
 }
 
-function refresh(){brandMark();render()}
+function render(canvas,L,opt){
+  const W=L.W,H=L.H;
+  canvas.width=W;canvas.height=H;
+  const c=canvas.getContext('2d');
+  c.fillStyle=C.bg;c.fillRect(0,0,W,H);
+  grid(c,W,H);glow(c,W,H);
+  drawLogo(c,L,opt,W);
+  c.save();c.fillStyle=C.accent;c.shadowColor='rgba(200,255,0,.55)';c.shadowBlur=L.eb.h*2.2;
+  rr(c,L.pad,L.eb.y,L.eb.w,L.eb.h,L.eb.h*.35);c.fill();c.restore();
 
-function buildSizes(){const box=$('sizes');box.innerHTML='';LAYOUTS.forEach((L,i)=>{const d=document.createElement('button');d.className='sz'+(i===cur?' on':'');d.innerHTML='<b>'+L.name+'</b><i>'+L.w+' × '+L.h+'</i>';d.onclick=()=>{cur=i;buildSizes();render()};box.appendChild(d)})}
+  const l1=(opt.t1||'').trim(), l2=(opt.t2||'').trim();
+  const lines=[l1,l2].filter(Boolean);
+  let size=L.title.size;
+  c.font='400 '+size+'px '+FAM;
+  const widest=Math.max.apply(null,lines.map(t=>c.measureText(t).width).concat([0]));
+  if(widest>L.title.maxW) size=Math.floor(size*L.title.maxW/widest);
+  const lh=size*L.title.lh;
+  c.save();c.textBaseline='top';c.font='400 '+size+'px '+FAM;
+  let ty=L.title.y;
+  if(l1){c.fillStyle=C.white;c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=size*.06;c.fillText(l1,L.pad,ty);ty+=lh;}
+  if(l2){c.fillStyle=C.accent;c.shadowColor='rgba(200,255,0,.30)';c.shadowBlur=size*.11;c.fillText(l2,L.pad,ty);}
+  c.restore();
 
-function dl(idx){
-  const L=LAYOUTS[idx];
-  const keepW=cv.width,keepH=cv.height;
-  cv.width=L.w;cv.height=L.h;
-  const old=cur;cur=idx;render();
-  const url=cv.toDataURL('image/png');
-  const a=document.createElement('a');a.href=url;a.download='cover-'+L.id+'-'+L.w+'x'+L.h+'.png';a.click();
-  cur=old;render();
+  drawShot(c,L,opt.img);
+  if(opt.tag) drawTag(c,L,opt.tag);
+  return {size};
 }
 
-function readFile(f){ if(!f||!/^image\//.test(f.type))return; const r=new FileReader();r.onload=e=>{const im=new Image();im.onload=()=>{shot=im;render();const d=$('drop');d.innerHTML='<p>已载入截图 · '+im.width+'×'+im.height+'</p><small>再拖一次可以换掉</small>'};im.src=e.target.result};r.readAsDataURL(f) }
+const cur = () => LAYOUTS.find(l=>l.id===S.layout);
+const opts = () => ({t1:$('t1').value,t2:$('t2').value,tag:$('tag').value,
+  img:S.img,logo:S.logo,logoScale:S.logoScale,wm:S.wm,showWm:S.showWm});
 
-$('t1').oninput=()=>{$('c1').textContent=$('t1').value.length+' 字';render()};
-$('t2').oninput=()=>{$('c2').textContent=$('t2').value.length+' 字';render()};
-$('tag').oninput=()=>render();
-$('wm').oninput=e=>{customTag=e.target.value||'AICOGLAB';refresh()};
-$('ls').oninput=e=>{logoScale=e.target.value/100;$('lv').textContent=e.target.value+'%';render()};
-$('ck').onchange=e=>{showWordmark=e.target.checked;render()};
-$('bReset').onclick=()=>{customLogo=null;$('ck').checked=showWordmark;refresh()};
-$('bDefTag').onclick=()=>{$('tag').value='简单高效 · 工具用起来';render()};
-$('bUp').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=er=>{const im=new Image();im.onload=()=>{customLogo=im;showWordmark=false;$('ck').checked=false;refresh()};im.src=er.target.result};r.readAsDataURL(f)};i.click()};
-$('drop').onclick=()=>$('fi').click();
-$('fi').onchange=e=>readFile(e.target.files[0]);
-['dragover','dragenter'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.add('over')}));
-['dragleave','drop'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.remove('over')}));
-$('drop').addEventListener('drop',e=>{if(e.dataTransfer.files[0])readFile(e.dataTransfer.files[0])});
-window.addEventListener('paste',e=>{const it=[...(e.clipboardData?.items||[])].find(x=>x.type.startsWith('image'));if(it)readFile(it.getAsFile())});
-$('bOne').onclick=()=>{dl(cur);toast('已导出 '+LAYOUTS[cur].name)};
-$('bAll').onclick=async()=>{for(let i=0;i<LAYOUTS.length;i++){dl(i);await new Promise(r=>setTimeout(r,420))}toast('6 张已导出')};
+function fitCanvas(){
+  const pad = window.innerWidth<=900?36:56;
+  const aw = cv.parentElement.parentElement.clientWidth-pad*2;
+  const ah = window.innerHeight-130;
+  const sc = Math.min(aw/cv.width, ah/cv.height, 1);
+  cv.style.width=Math.round(cv.width*sc)+'px';
+  cv.style.height=Math.round(cv.height*sc)+'px';
+}
 
-buildSizes();refresh();
-loadFonts().then(()=>{buildSizes();refresh()});
+function repaint(){
+  const L=cur();
+  const info=render(cv,L,opts());
+  fitCanvas();
+  $('mLabel').textContent=L.label;
+  $('mSize').textContent=L.size;
+  [['t1','n1'],['t2','n2']].forEach(function(p){
+    const v=$(p[0]).value.trim(), el=$(p[1]);
+    if(!v){el.textContent='';el.className='note';return;}
+    if(v.length>6){el.textContent='已 '+v.length+' 字，会自动缩字号，冲击力下降';el.className='note warn';}
+    else{el.textContent=v.length+' 字';el.className='note';}
+  });
+  $('mHint').textContent = info.size < L.title.size*0.92
+    ? '标题已自动缩到 '+Math.round(info.size)+'px（基准 '+L.title.size+'px）'
+    : '标题两行都压在 4–5 个字时冲击力最强';
+}
+
+function buildRatios(){
+  const box=$('ratios');box.innerHTML='';
+  LAYOUTS.forEach(function(l){
+    const b=document.createElement('button');
+    b.className='rt'+(l.id===S.layout?' on':'');
+    b.innerHTML='<b>'+l.label+'</b><span>'+l.size+'</span>';
+    b.onclick=function(){S.layout=l.id;buildRatios();repaint();};
+    box.appendChild(b);
+  });
+}
+
+function ensureFont(){
+  if(!document.fonts) return Promise.resolve();
+  const text = [$('t1').value,$('t2').value,$('tag').value,$('wm').value,'AICOGLAB如何下载微信视频简单高效工具用起来'].join('');
+  return document.fonts.load('400 100px "'+'Smiley Sans Oblique'+'"', text)
+    .then(function(){S.fontOK=true;}).catch(function(){});
+}
+
+/* 截图 */
+function loadShot(file){
+  if(!file||!/^image\//.test(file.type))return;
+  const url=URL.createObjectURL(file), im=new Image();
+  im.onload=function(){
+    S.img=im;$('drop').classList.add('has');
+    $('drop').querySelector('b').textContent='已载入截图';
+    $('fname').textContent=file.name+' · 点击可更换';
+    repaint();
+  };
+  im.src=url;
+}
+function pickShot(){
+  const i=document.createElement('input');i.type='file';i.accept='image/*';
+  i.onchange=function(e){if(e.target.files[0])loadShot(e.target.files[0]);};i.click();
+}
+$('drop').onclick=pickShot;
+['dragenter','dragover'].forEach(function(ev){$('drop').addEventListener(ev,function(e){e.preventDefault();$('drop').classList.add('over');});});
+['dragleave','drop'].forEach(function(ev){$('drop').addEventListener(ev,function(e){e.preventDefault();$('drop').classList.remove('over');});});
+$('drop').addEventListener('drop',function(e){if(e.dataTransfer.files[0])loadShot(e.dataTransfer.files[0]);});
+window.addEventListener('paste',function(e){
+  const items=e.clipboardData?e.clipboardData.items:[];
+  for(let i=0;i<items.length;i++){
+    if(/^image\//.test(items[i].type)){loadShot(items[i].getAsFile());toast('已粘贴截图');break;}
+  }
+});
+$('clearShot').onclick=function(){
+  S.img=null;$('drop').classList.remove('has');
+  $('drop').querySelector('b').textContent='软件截图拖到这里';
+  $('fname').textContent='未选截图时导出的是占位框';repaint();
+};
+
+/* 标志 */
+function updateBrand(){
+  const mark=$('brandMark'), name=$('brandName');
+  if(S.logo){
+    mark.style.display='none';name.innerHTML='';
+    const im=document.createElement('img');
+    im.src=S.logo.src;im.style.cssText='height:21px;display:block;max-width:150px;object-fit:contain;';
+    name.appendChild(im);
+  }else{
+    mark.style.display='block';name.textContent=S.wm||'AICOGLAB';
+  }
+}
+function loadLogo(file){
+  if(!file||!/^image\//.test(file.type))return;
+  const url=URL.createObjectURL(file), im=new Image();
+  im.onload=function(){
+    S.logo=im;S.showWm=false;
+    const p=$('logoPrev');p.innerHTML='';
+    const th=document.createElement('img');th.src=url;p.appendChild(th);
+    $('logoClear').disabled=false;
+    updateBrand();repaint();toast('已替换标志');
+  };
+  im.onerror=function(){toast('这张图读不出来');};
+  im.src=url;
+}
+$('logoPick').onclick=function(){
+  const i=document.createElement('input');i.type='file';i.accept='image/*';
+  i.onchange=function(e){if(e.target.files[0])loadLogo(e.target.files[0]);};i.click();
+};
+$('logoClear').onclick=function(){
+  S.logo=null;S.showWm=true;$('logoPrev').textContent='内置';
+  $('logoClear').disabled=true;updateBrand();repaint();
+};
+$('logoScale').oninput=function(e){
+  S.logoScale=parseFloat(e.target.value);
+  $('logoScaleVal').textContent=Math.round(S.logoScale*100)+'%';repaint();
+};
+$('wm').oninput=function(e){S.wm=e.target.value;updateBrand();repaint();};
+
+/* 导出 */
+function makeCanvas(L){
+  const c=document.createElement('canvas');render(c,L,opts());return c;
+}
+function safe(s){return (s||'').replace(/[\\/:*?"<>|\s]/g,'_').slice(0,40);}
+function save(canvas,L){
+  return new Promise(function(res){
+    canvas.toBlob(function(blob){
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download='封面_'+L.label.replace(/[ \/]/g,'-')+'_'+safe($('t1').value)+safe($('t2').value)+'_'+L.W+'x'+L.H+'.png';
+      a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},3000);res();
+    },'image/png');
+  });
+}
+$('exp1').onclick=async function(){const L=cur();await save(makeCanvas(L),L);toast('已导出 '+L.size);};
+$('expAll').onclick=async function(){
+  const b=$('expAll');b.disabled=true;b.textContent='正在导出…';
+  for(let i=0;i<LAYOUTS.length;i++){await save(makeCanvas(LAYOUTS[i]),LAYOUTS[i]);
+    await new Promise(function(r){setTimeout(r,450);});}
+  b.disabled=false;b.textContent='导出全部 6 张';toast('6 张都导出了');
+};
+$('copy').onclick=async function(){
+  try{
+    const L=cur();
+    const blob=await new Promise(function(r){makeCanvas(L).toBlob(r,'image/png');});
+    await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+    toast('已复制，可直接粘贴');
+  }catch(e){toast('浏览器不允许复制，请用导出');}
+};
+$('reset').onclick=function(){
+  $('t1').value='如何下载';$('t2').value='微信视频';$('tag').value='简单高效 · 工具用起来';
+  S.wm='AICOGLAB';$('wm').value='AICOGLAB';updateBrand();repaint();
+};
+let tt;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');
+  clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on');},1900);}
+
+['t1','t2','tag'].forEach(function(id){$(id).addEventListener('input',function(){ensureFont().then(repaint);});});
+window.addEventListener('resize',fitCanvas);
+
+(function start(){
+  const q=new URLSearchParams(location.search);
+  if(q.get('r')&&LAYOUTS.some(function(l){return l.id===q.get('r');})) S.layout=q.get('r');
+  ['t1','t2','tag','wm'].forEach(function(k){if(q.get(k)!==null)$(k).value=q.get(k);});
+  S.wm=$('wm').value;
+  buildRatios();updateBrand();repaint();
+  ensureFont().then(function(){
+    repaint();
+    setTimeout(function(){repaint();},600);
+  });
 })();
 </script>
 </body>
