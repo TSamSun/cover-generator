@@ -1,5 +1,7 @@
 # AICOGLAB 封面生成器
 
+在线使用：https://tsamsun.github.io/cover-generator/
+
 一个单页 HTML 工具：填标题、拖截图，一键导出六个平台的封面尺寸。
 
 ## 尺寸
@@ -15,7 +17,7 @@
 
 ## 用法
 
-1. 打开页面（开启 GitHub Pages 后访问 `https://tsamsun.github.io/cover-generator/`）
+1. 打开页面
 2. 填标题两行，底部标语一般不动
 3. 软件截图拖进虚线框，或直接 Ctrl+V 粘贴
 4. 选尺寸，导出当前或一键导出全部 6 张
