@@ -1,0 +1,37 @@
+name: sync-cover-studio
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-cover-studio.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch build files
+        run: |
+          set -e
+          curl -fsSL -o index.html "https://aka.doubaocdn.com/s/FqCL6rAsbb"
+          curl -fsSL -o README.md "https://aka.doubaocdn.com/s/L8QWmje6iT"
+          mkdir -p publish
+          curl -fsSL -o publish/package.json "https://aka.doubaocdn.com/s/SK5jZEecRV"
+          curl -fsSL -o publish/server.mjs "https://aka.doubaocdn.com/s/7ynO2BmxXt"
+          curl -fsSL -o publish/publish.mjs "https://aka.doubaocdn.com/s/SEPjz0qHVD"
+          curl -fsSL -o publish/README.md "https://aka.doubaocdn.com/s/xTpUNCVaVT"
+          printf 'publish/.profile/\npublish/outbox/\n.DS_Store\n' > .gitignore
+          ls -l index.html publish/
+
+      - name: Commit
+        run: |
+          git config user.name "aicoglab-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "sync: cover studio (3 themes + AI copy + video frame + local publish) [skip ci]" || echo "nothing to commit"
+          git push
